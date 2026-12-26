@@ -27,7 +27,6 @@ Github의 계정이 복잡해져서 별도로 정리
 | GitHub Repository | Remote Repository 탐색/수정/열기 | ✅ 예   | ✅ 예  |  ❌     | 주로 거의 사용 안함 |
 | **GitHub Pull Requests** | Github PR, Issue 관리 | ✅ 예  | ✅ 예  |  ❌    | GitHub 인증을 사용하는 것이 일반적                |
 | **GitHub Actions** | Actions 실행/로그 조회 | ✅ 예 | ✅ 예  |  ❌    | GitHub 인증을 사용하는 것이 일반적                |
-| **GitHub Copilot** | Copilot AI 코드 생성 | ⚠️ 별도 외부계정? | ✅ 예  |  ⚠️    | GitHub 인증을 사용하는 것이 일반적                |
 
 
 !!! tip "OAuth 가 기본(default) Browser로  Login 인증"
@@ -116,7 +115,6 @@ ms-settings:defaultapps
 | **GitHub Repository** | 저장소 탐색 | ✅ 예   |
 | **GitHub Pull Requests** | PR, Issue 관리 | ✅ 예  |
 | **GitHub Actions** | Actions 실행 및 로그 조회 | ✅ 예 |
-| **GitHub Copilot** | Copilot 인증 | ❌ 별도 외부 계정 설정 가능 |
 
 
        
@@ -137,10 +135,6 @@ ms-settings:defaultapps
 | **GitHub Repository** | 저장소 탐색 | ✅ 예   |
 | **GitHub Pull Requests** | PR, Issue 관리 | ✅ 예  |
 | **GitHub Actions** | Actions 실행 및 로그 조회 | ✅ 예 |
-| **GitHub Copilot** | Copilot 인증 | ✅ 예  |
-
-!!! note "**VS Code 내의 Github**" 
-    - 2개 이상 계정이면, Copilot 인증 한곳으로 쓰는 게 거의 맞을 듯하다. 
 
 
 <br/>
@@ -158,9 +152,6 @@ ms-settings:defaultapps
 ![](./imgs/vscode_ex_github_03.png)
     *  **new account (Github 계정) 추가 가능** 
 ![](./imgs/vscode_ex_github_06.png)
-
-!!! note "GitHub Copilot" 
-    - 2개 계정 다 1 개의 Copilot 인증으로 사용 
 
 
 <br/>
@@ -181,8 +172,6 @@ ms-settings:defaultapps
     * **Manage Extension Accounts Preference** 
     *  각 Github로 **Manage Truested Extension** 확인 가능 
 ![](./imgs/vscode_ex_github_04.png)
-    * 각 **Github 기능 선택 (Github Copilot) 확인** 및 변경  
-![](./imgs/vscode_ex_github_05.png)
     * **각 Github Extension  로그인 확인 (옵션:로그인 변경 및 로그인 추가)**   
 ![](./imgs/vscode_ex_github_06.png)
 
@@ -213,88 +202,75 @@ ms-settings:defaultapps
 
 
 
-## Github Copliot   
+
+
+
+
+## Codex / Claude Code
 
 <br/>
 
-!!! tip "GitHub Copliot Check"
-    - **Github Copliot 을 구독** 해야 Codex/Claude CLI 이용가능   
-    - 이를 VS Code에 연결해서 사용가능   
+* **설치·로그인** → [Codex](index.md#codex) · [Claude Code](index.md#claude-code)
+* **로컬 작업 / Remote Control** → 작업 중 PC 켜 두기
+* **PC 종료 후 작업 계속** → 아래 Cloud 절차로 시작
+* Cloud에서 사용할 코드 → GitHub에 올라간 브랜치 기준
+
+### Codex Cloud에서 GitHub 저장소 사용
 
 <br/>
 
-* **Github 의 Copliot 구독확인** 
-![](./imgs/github_setting_copliot_01.png)
+**필요 조건** → Cloud를 지원하는 ChatGPT 플랜 및 워크스페이스
+
+1. ChatGPT 웹이나 데스크톱에서 **Work in → Cloud** 선택
+2. **Select environment** 메뉴에서 저장소가 연결된 환경 선택
+    - 첫 연결 시 **Create environment** 선택
+    - GitHub 계정 연결 후 작업할 저장소 선택
+    - **Publish** 버튼 선택
+3. 작업할 브랜치와 요청을 입력해 제출
+
+[Codex Cloud 시작](https://learn.chatgpt.com/docs/cloud) · [ChatGPT 플랜별 이용 조건](https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan)
+
+### Claude Code에서 GitHub 저장소 사용
 
 <br/>
 
-* **Github 의 Copliot 설정확인** 
-![](./imgs/github_setting_copliot_00.png)
+**필요 조건** → Claude Pro / Max / Ultra / Team 또는 Claude Code 권한이 있는 Enterprise
+
+!!! warning "Claude Cloud는 작업 브랜치를 자동 푸시"
+    - 이 저장소 문서 수정 → [로컬 Claude Code](index.md#claude-code) 사용
+
+1. [claude.ai/code](https://claude.ai/code)에서 Claude 계정으로 로그인
+2. GitHub 계정 연결
+    - 비공개 저장소는 Claude GitHub App을 설치하고 접근 권한 승인
+    - Team / Enterprise는 조직의 GitHub 커넥터 활성화 필요
+3. 작업할 저장소와 브랜치 선택
+4. 작업 내용 제출
+
+[Claude Code Cloud 및 GitHub 연결](https://code.claude.com/docs/en/web-quickstart)
+
+### PC를 끈 뒤 결과 확인
 
 <br/>
 
----
+1. Cloud 작업이 시작됐는지 확인
+2. PC 종료
+3. 같은 계정과 워크스페이스에서 작업 열기
+    - Codex → ChatGPT 웹 / 모바일 앱의 Codex
+    - Claude → [Claude 웹](https://claude.ai/code) / 모바일 앱의 **Code** 탭
+4. 변경 내용과 테스트 결과 확인
 
-### Application 
+<a id="application"></a>
+<a id="application-codexclaude"></a>
 
-<br/>
-
-!!! tip "Github Setting -> Application"
-    - 각 사용가능한 Application 확인   
-
-* **Codex/Claude**
-![](./imgs/github_setting_application_00.png)
-
-
-<br/>
-
----
-
-
-
-### Copliot Codex/Claude   
+### GitHub 앱 권한 확인
 
 <br/>
 
-!!! tip "Github 의 Copliot이 구독 중이여 가능"
-    - 아래와 같이 Codex CLI 연결 이용 
-    - 아래와 같이 Claude CLI 연결 이용  
-
-* **Codex/Claude**
-![](./imgs/github_setting_copliot_02.png)
-
+* GitHub → **Settings → Applications** → [연결된 앱 권한 확인](https://docs.github.com/en/apps/using-github-apps/reviewing-and-revoking-authorization-of-github-apps#reviewing-your-authorized-github-apps)
 
 <br/>
 
----
-
-
-
-### VSCode AI 
-
-<br/>
-
-!!! tip "Github 의 Copliot/Codex/Claude  **3개 AI 이용가능** "
-    - Github Copliot이 구독 중이여 가능"   
-    - Codex CLI 연결 이용 
-    - Claude CLI 연결 이용  
-
-<br/>
-
-!!! warning "Codex/Claude"  
-    - Github의 Copliot 기반이므로 Copliot이 안되면, 각 Codex/Claude CLI 연결이 안됨 
-    - Codex/Claude는 구독 중이라면 VS Extesion 으로 **Token 방식** 도 고려   
-        - 돈이 많이 들어감   
-    - Ollama 내부 LLM 사용가능하나, [Continue](index.md#continue) 통해 가능 
-
-
-<br/>
-
-
-* **Github Colliot**   
-    * **Codex/Claude CLI**     
-![](./imgs/vscode_ai_00.png)   
-
+![GitHub Applications의 설치된 앱 목록에 표시된 ChatGPT Codex Connector와 Claude](./imgs/github_setting_application_00.png)
 
 <br/>
 
@@ -304,8 +280,7 @@ ms-settings:defaultapps
 
 <br/>
 
-상위 Github Copliot 기반의 창과는 같이 사용할 수 없으며, 반드시 Continue 별도로 사용   
-Ollama 내부 LLM 사용가능하나, [Continue](index.md#continue) 통해 가능  
+* VS Code → Continue 확장 → Ollama 모델 연결. [Continue 설정](index.md#continue)
 
 **솔직히 크게 권장하지 않으며, Ollama를 그냥 직접 내부 통신으로 하는 것이 더 낫은듯하다.**   
 이유는 Nsight 와 충돌 뿐만 아니라, 다른 VS Code Extension 과 말썽이 나에게 발생하기 때문이다.   

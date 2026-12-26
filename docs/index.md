@@ -295,96 +295,112 @@ jobs:
 
 ---
 
-### Codex  
+### Codex
 
 <br/>
 
-* Codex 설치     
-WSL에서 사용한다면 Window 말고 별도로 WSL 별도 설치를 진행해야함   
-OpenAI 에서만 제공한 것만 동작함 주의    
-1번째 것은 설치 미권장  
-![](./imgs/ex_codex_00.png) 
+1. VS Code 확장 탭에서 [Codex (`openai.chatgpt`)](https://marketplace.visualstudio.com/items?itemName=openai.chatgpt) 설치
+2. 프로젝트 폴더 열기
+    - WSL 프로젝트는 VS Code의 WSL 창에서 열기
+3. Codex 사이드바에서 **Sign in with ChatGPT** 선택
+
+**ChatGPT Free / Go** → 로컬 Codex 사용 가능
+
+[Codex 확장 안내](https://learn.chatgpt.com/docs/codex/ide)
+
+??? note "설치 화면 및 확장 확인"
+    ![VS Code의 Codex 확장 검색 결과](./imgs/ex_codex_00.png)
+
+    <br/>
+
+    ![이름이 같은 다른 Codex 확장의 로그인 화면](./imgs/ex_codex_01.png)
+
+    <br/>
+
+    ![VS Code의 OpenAI Codex 탭](./imgs/ex_codex_02.png)
+
+    <br/>
+
+    **설치된 확장 확인**
+
+    ```powershell
+    code --list-extensions --show-versions | findstr /i "codex openai chatgpt"
+    ```
+
+    **다른 확장(`codexbuild.codex-build`)을 비활성화하고 VS Code 실행**
+
+    ```powershell
+    code --disable-extension codexbuild.codex-build
+    ```
+
+<a id="codex-command"></a>
+
+#### Codex CLI
 
 <br/>
 
-* 주의사항  
-1 번째 Codex enable 되어 로그인되는 기능으로, 쓸모가 없음 (disable)      
-삭제해도 되며, 아래와 같이 disable해도 됨   
-OpenAI에서 제공한 Codex만 사용   
-![](./imgs/ex_codex_01.png) 
-```
-code --disable-extension codexbuild.codex-build
-```
-<br/>
+1. [Codex CLI 설치](https://learn.chatgpt.com/docs/codex/cli)
+2. 프로젝트 폴더에서 실행
 
-* CMD or Powershell 확인   
+```powershell
+codex --version
+codex login
+codex
 ```
-code --list-extensions --show-versions | findstr /i "codex openai chatgpt"
-codexbuild.codex-build@0.5.7    // 상위 Codex 제조사 (동작이 안됨)
-openai.chatgpt@26.1007.21434
-openai.codex-audio@26.1007.21434
-```
+
+* 로그인 상태 확인 → `codex login status`
+* 로그아웃 → `codex logout`
+
+#### Codex Cloud
 
 <br/>
 
-* VS Code Extension Manaul   
-Github Chat 과 동일한 화면 구성    
-https://learn.chatgpt.com/docs/codex/ide     
+* PC를 끄고 작업을 계속하려면 → [Codex Cloud에서 GitHub 저장소 사용](vscode_github.md#codex-cloud-github)
+* VS Code에서 **Continue in → Cloud** 메뉴가 보이면 그곳에서도 작업 위임 가능
 
 <br/>
 
-* Codex 인증   
-반드시 브라우저 기반  
-Remote 일 경우, SSH 와 WSL 별도로 설치   
-상위 OpenAI만 설치  
-Go To [Default Browser](./vscode_github.md#default-browser)    
-![](./imgs/ex_codex_02.png) 
+---
+
+### Claude Code
 
 <br/>
 
+1. VS Code 확장 탭에서 [Claude Code (`anthropic.claude-code`)](https://marketplace.visualstudio.com/items?itemName=anthropic.claude-code) 설치
+2. 편집기 상단의 Claude 아이콘 선택
+3. 로그인 방식 선택
+    - 유료 Claude 계정 → **Claude.ai subscription**
+    - API 사용량 결제 → **Anthropic Console**
 
-#### Codex Command 
+[Claude Code VS Code 안내](https://code.claude.com/docs/en/vs-code)
 
-<br/>
-
-!!! tip "codex command" 
-    - 현재 주로 테스트 용도로 사용하며, 상위 VS Codex Extension 과 별도로 설치를 하는 것임   
-    - VS Code Extension으로만 충분히 가능  
-    - 옵션으로 사용함 
-
-<br/>
-
-* Codex CLI 설치 및 사용법   
-VS Code Extesion 이 아니라 codex 명령어 설치       
-https://learn.chatgpt.com/docs/codex/cli   
+#### Claude Code CLI
 
 <br/>
 
-* CMD or Powershell     
-Codex 명령어 기본 명령어 및 버전 
-```
-C:\Users\LeeJeongHun>codex --version
-codex-cli 0.147.0
-```
-LogIn
-login 시 브라우저로 진행  Google Login 으로 진행    
-Go To [Default Browser](./vscode_github.md#default-browser)  
-```
-C:\Users\LeeJeongHun>codex login
-....
-```
-LogIN 확인 (Local LogIn)
-```
-C:\Users\LeeJeongHun>codex login status
-Logged in using ChatGPT
-```
-LogOut 
-```
-C:\Users\LeeJeongHun>codex logout
-Successfully logged out
-```
+1. Windows PowerShell에서 설치
 
+    ```powershell
+    winget install Anthropic.ClaudeCode
+    ```
 
+2. 새 터미널에서 프로젝트 폴더 열기
+3. Claude Code 실행
+
+    ```powershell
+    claude --version
+    claude
+    ```
+
+4. 첫 실행 시 브라우저에서 계정 인증
+
+[다른 운영체제의 CLI 설치 방법](https://code.claude.com/docs/en/quickstart)
+
+#### Claude Code Cloud
+
+<br/>
+
+* PC를 끄고 작업을 계속하려면 → [Claude Code에서 GitHub 저장소 사용](vscode_github.md#claude-code-github)
 
 <br/>
 

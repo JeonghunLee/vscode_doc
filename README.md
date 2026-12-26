@@ -6,6 +6,10 @@
 
 ## Setup Python venv Envs
 
+* VS Code → **Tasks: Run Task** → **Setup: Python Venv**
+* Windows → `.venv`, Linux / WSL → `.venv-linux`
+* 다음 작업 → **Mkdoc: Serve Local 8000** 또는 **Mkdoc: Build strict**
+
 <br/>
 
 ```

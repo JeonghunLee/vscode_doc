@@ -12,9 +12,10 @@
 
 <br/>
 
-* 필요파일  
-    * electron_package.ps1
-    * package.json
+* **VS Code Task** → **Package : Mkdocs to Electron**
+    * Windows → `electron_package.ps1` → Portable EXE
+    * Linux → Electron Builder → AppImage
+    * 공통 → Node.js / npm, 빌드 완료된 `site/`
 
 <br/>
 

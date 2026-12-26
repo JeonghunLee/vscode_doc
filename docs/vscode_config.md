@@ -596,60 +596,26 @@ https://code.visualstudio.com/docs/reference/variables-reference#_input-variable
 
 ---
 
-### tasks 1
+### Mkdoc Tasks
 
-<br/>
+* **Tasks: Run Task** → **Setup: Python Venv**
+    - Windows → `.venv`
+    - Linux / WSL → `.venv-linux`
+    - venv 생성 → `requirements.txt` 설치
+* **Mkdoc: Serve Local 8001 / 8000** → 로컬 미리보기
+* **Mkdoc: Serve Remote 8000 / 8080** → 외부 접속용
+* **Mkdoc: Build / Build strict** → HTML 생성
 
-자동으로 Task 
-```
+```json
 {
-    "version": "2.0.0",
-    "tasks": [
-        {
-            "label": "VENV mkdoc serve Local",
-            "type": "shell",
-            "command": "powershell",
-            "args": [
-                "-ExecutionPolicy",
-                "RemoteSigned",
-                "-Command",
-                "& { .\\.venv\\Scripts\\Activate.ps1; mkdocs serve }"
-            ],
-        },
-        {
-            "label": "VENV mkdoc serve Remote",
-            "type": "shell",
-            "command": "powershell",
-            "args": [
-                "-ExecutionPolicy",
-                "RemoteSigned",
-                "-Command",
-                "& { .\\.venv\\Scripts\\Activate.ps1; mkdocs serve -a 0.0.0.0:8000 }"
-            ],
-        },
-        {
-            "label": "VENV mkdoc build",
-            "type": "shell",
-            "command": "powershell",
-            "args": [
-                "-ExecutionPolicy",
-                "RemoteSigned",
-                "-Command",
-                "& { .\\.venv\\Scripts\\Activate.ps1; mkdocs build  }"
-            ],
-        },       
-        {
-            "label": "VENV mkdoc build strict",
-            "type": "shell",
-            "command": "powershell",
-            "args": [
-                "-ExecutionPolicy",
-                "RemoteSigned",
-                "-Command",
-                "& { .\\.venv\\Scripts\\Activate.ps1; mkdocs build --strict }"
-            ],
-        }            
-    ]
+    "label": "Mkdoc: Build strict",
+    "type": "process",
+    "command": "${workspaceFolder}/.venv-linux/bin/python",
+    "windows": {
+        "command": "${workspaceFolder}/.venv/Scripts/python.exe"
+    },
+    "args": ["-m", "mkdocs", "build", "--strict"],
+    "problemMatcher": []
 }
 ```
 

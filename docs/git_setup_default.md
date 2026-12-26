@@ -30,14 +30,19 @@ Go To [Github Multiple Accounts](./vscode_github.md#github-mutiple-accounts)
 
 <br/>
 
-* **Git User 설정**   
-모든 곳에 기본설정  local -> global -> system      
+* **Git User default 설정**   
+모든 곳에 기본설정 우선순위이며 default 설정    
+local -> **global** -> system      
 ```
 git config --global user.name "이름"
 git config --global user.email "이메일"
 ```
 
 <br/>
+<br/>
+
+
+
 
 * **Git SSH Program/설정파일 설정**    
 SSH 가 제대로 동작되지 않을 경우 , Window에서 강제설정     
@@ -56,6 +61,32 @@ git config --global --list
 ```
 
 아래 [설정 확인](#git-config) 
+
+
+<br/>
+
+
+* Git User Local 
+**local** -> global -> system      
+이 Respository에만 설정 좋으며, 가장 우선순위가 높다.  
+```
+git config --local user.name "xxxx" 
+git config --local user.email "xxxxx"  
+```
+
+* Git User system (비권장)   
+local -> global -> **system**   
+```
+git config --system user.name "이름"
+git config --system user.email "이메일"
+
+# 실제 적용 파일 경로와 값 확인
+git config --system --show-origin --list
+
+# 해제
+git config --system --unset user.name
+git config --system --unset user.email
+```
 
 <br/>
 
@@ -118,6 +149,9 @@ e.g.
 git-lfs/3.7.1 (GitHub; windows amd64; go 1.25.1; git b84b3384)
 ```
 
+!!! tips "LFS:"
+    100mb가 넘으면, git에저장되지 않음 
+
 <br/>
 
 ---
@@ -126,7 +160,7 @@ git-lfs/3.7.1 (GitHub; windows amd64; go 1.25.1; git b84b3384)
 
 <br/>
 
-* **HTTPS**
+* **HTTPS기반 Git 동작 Flow**
 ```
 Git → Git Credential Manager → OAuth 토큰 → GitHub
 ```
@@ -146,10 +180,13 @@ Git → Git Credential Manager → OAuth 토큰 → GitHub
 
 <br/>
 
-* **SSH**
+* **SSH 기반의 Git 동작 Flow** 
+Key 생성 후 등록은 아래 참조
 ```
-Git → SSH 클라이언트 → 개인키 → GitHub
+Git → SSH 클라이언트 → 개인키(~/.ssh/) → GitHub (공개키 등록) 
 ```
+
+Go To [Setup SSH](#setup-ssh)
 
 <br/>
 
@@ -159,6 +196,11 @@ Git → SSH 클라이언트 → 개인키 → GitHub
 
 <br/>
 
+!!! tip "SSH Key 1개 생성하며, 1계정 사용"
+    - RSA 보다는 기본적은 ed25519
+
+
+
 * STEP.1 **SSH Key 생성 및 확인**  
 ```
 cd ~/.ssh 
@@ -166,32 +208,34 @@ ssh-keygen -t ed25519 -C "xxxx@gmail.com"
 ```
 
     * 1개의 계정으로 사용하기 권장 
+**~/.ssh/config** 가 별도로 필요 없음
 ```
 ls 
 
--a----      2025-11-24   오후 3:41            411 id_ed25519                                                                                                    
--a----      2025-11-24   오후 3:41            100 id_ed25519.pub                                                                                                
--a----      2025-11-24   오후 4:14            831 known_hosts                                                                                                   
+-a----      2025-11-24   오후 3:41            411 id_ed25519                                                                  
+-a----      2025-11-24   오후 3:41            100 id_ed25519.pub
+-a----      2025-11-24   오후 4:14            831 known_hosts 
 -a----      2025-11-24   오후 4:14             93 known_hosts.old 
-
 ```
 
 <br/>
 
 * STEP.2 **Github 사이트 SSH Key 등록**         
-Settings → SSH and GPG keys → New SSH key       
-id_ed25519.pub  Key 등록    
+Settings → **SSH and GPG keys** → New SSH key       
+**id_ed25519.pub**  Key 등록하며 Key 내용은 노출되지 않고 SHA256 Hash로 표시     
 ![](./imgs/github_setting_ssh_00.png)   
 https://github.com/settings/keys
 
 <br/>
 
 * STEP.3  **Git User Global Setup 재확인**   
-모든 곳에 기본설정  local -> global -> system      
+모든 곳에 기본설정  local -> **global** -> system      
 ```
 git config --global user.name "이름"
 git config --global user.email "이메일"
 git config --global --list
+```
+```
 cat ~\.gitconfig   
 ```
 
@@ -334,15 +378,75 @@ SSH 설정 과 Remote 쉽게 확인가능
 
 ---
 
+#### SSH Config C
+
+<br/>
+
+기본적으로 SSH Config 존재하지 않으며, 2개의 설정할 경우 별도로 생성  
+
+
+<br/>
+
+* **~/.ssh/config 변경**         
+문제는 없으나, 개인을 HTTPS로 사용하는게 낫을 듯 싶음  
+```
+Host github-dyne
+    HostName github.com
+    User git
+    IdentityFile ~/.ssh/id_ed25519_personal
+    IdentitiesOnly yes
+
+Host github.com
+    HostName github.com
+    User git
+    IdentityFile ~/.ssh/id_ed25519_company
+    IdentitiesOnly yes
+```
+
+!!! warning "Host github.com default 설정"
+    - 1개의 Git만 허용하는 듯 하며 default 사용해야함  
+    - VS Code Extesion 상위 Host github.com으로만 인식하는 듯    
+
+
+<br/>
+
+* **ssh/config 설정**      
+기본적으로 .ssh/config 가 설정이 안되므로 아래와 같이 강제설정    
+**git config --local core.sshCommand 설정필요**     
+```
+git config --local core.sshCommand "C:/Windows/System32/OpenSSH/ssh.exe -F C:/Users/LeeJeongHun/.ssh/config"
+```
+
+<br/>
+
+* **VSCode - Remote Exploer**          
+SSH 설정 과 Remote 쉽게 확인가능  
+![](./imgs/vscode_remote_00.png)   
+
+<br/>
+
+---
+
 ### SSH TEST GIT
 
 <br/>
 
 * SSH GIT TEST 
+상위 ~/.ssh/config 에서 정의한 Host 이름으로 테스트    
+문제는 git clone 할때 도 아래의이름으로 분리해서 해야함   
 ```
 ssh -T git@github.com
 Hi JeonghunLee! You've successfully authenticated, but GitHub does not provide shell access.
 ```
+```
+ssh -T git@github-dyne
+Hi Jeonghun-DYNE! You've successfully authenticated, but GitHub does not provide shell access.
+```
+
+!!! warning "git clone/git 설정"
+    - 기존이 전부 git@github.com 이므로, 전부 변경해서 써야 함  
+    - Remote의 설정(remote.origin.url) 역시 전부 변경해야함     
+
 <br/>
 
 ---

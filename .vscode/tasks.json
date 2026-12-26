@@ -1,84 +1,160 @@
 {
     "version": "2.0.0",
+    "options": {
+        "cwd": "${workspaceFolder}"
+    },
     "tasks": [
         {
-            "label": "VENV Mkdoc: Serve Local 8080",
-            "type": "shell",
-            "command": "powershell",
-            "args": [
-                "-ExecutionPolicy",
-                "RemoteSigned",
-                "-Command",
-                "& { .\\.venv\\Scripts\\Activate.ps1; mkdocs serve -a 127.0.0.1:8080 }"
+            "label": "Setup: Python Venv",
+            "dependsOn": [
+                "Python Venv: Create",
+                "Python Venv: Install Requirements"
             ],
+            "dependsOrder": "sequence",
+            "problemMatcher": []
         },
         {
-            "label": "VENV Mkdoc: Serve Local 8000",
-            "type": "shell",
-            "command": "powershell",
+            "label": "Python Venv: Create",
+            "hide": true,
+            "type": "process",
+            "command": "python3",
             "args": [
-                "-ExecutionPolicy",
-                "RemoteSigned",
-                "-Command",
-                "& { .\\.venv\\Scripts\\Activate.ps1; mkdocs serve -a 127.0.0.1:8000 }"
+                "-m",
+                "venv",
+                ".venv-linux"
             ],
-        },        
-        {
-            "label": "VENV Mkdoc: Serve Remote 8000",
-            "type": "shell",
-            "command": "powershell",
-            "args": [
-                "-ExecutionPolicy",
-                "RemoteSigned",
-                "-Command",
-                "& { .\\.venv\\Scripts\\Activate.ps1; mkdocs serve -a 0.0.0.0:8000 }"
-            ],
+            "windows": {
+                "command": "python",
+                "args": [
+                    "-m",
+                    "venv",
+                    ".venv"
+                ]
+            },
+            "problemMatcher": []
         },
         {
-            "label": "VENV Mkdoc: Serve Remote 8080",
-            "type": "shell",
-            "command": "powershell",
+            "label": "Python Venv: Install Requirements",
+            "hide": true,
+            "type": "process",
+            "command": "${workspaceFolder}/.venv-linux/bin/python",
+            "windows": {
+                "command": "${workspaceFolder}/.venv/Scripts/python.exe"
+            },
             "args": [
-                "-ExecutionPolicy",
-                "RemoteSigned",
-                "-Command",
-                "& { .\\.venv\\Scripts\\Activate.ps1; mkdocs serve -a 0.0.0.0:8080 }"
+                "-m",
+                "pip",
+                "install",
+                "-r",
+                "requirements.txt"
             ],
-        },        
+            "problemMatcher": []
+        },
         {
-            "label": "VENV Mkdoc: Build",
-            "type": "shell",
-            "command": "powershell",
+            "label": "Mkdoc: Serve Local 8001",
+            "type": "process",
+            "command": "${workspaceFolder}/.venv-linux/bin/python",
+            "windows": {
+                "command": "${workspaceFolder}/.venv/Scripts/python.exe"
+            },
             "args": [
-                "-ExecutionPolicy",
-                "RemoteSigned",
-                "-Command",
-                "& { .\\.venv\\Scripts\\Activate.ps1; mkdocs build  }"
+                "-m",
+                "mkdocs",
+                "serve",
+                "-a",
+                "127.0.0.1:8001"
             ],
-        },       
+            "problemMatcher": []
+        },
         {
-            "label": "VENV Mkdoc: Build strict",
-            "type": "shell",
-            "command": "powershell",
+            "label": "Mkdoc: Serve Local 8000",
+            "type": "process",
+            "command": "${workspaceFolder}/.venv-linux/bin/python",
+            "windows": {
+                "command": "${workspaceFolder}/.venv/Scripts/python.exe"
+            },
             "args": [
-                "-ExecutionPolicy",
-                "RemoteSigned",
-                "-Command",
-                "& { .\\.venv\\Scripts\\Activate.ps1; mkdocs build --strict }"
+                "-m",
+                "mkdocs",
+                "serve",
+                "-a",
+                "127.0.0.1:8000"
             ],
+            "problemMatcher": []
+        },
+        {
+            "label": "Mkdoc: Serve Remote 8000",
+            "type": "process",
+            "command": "${workspaceFolder}/.venv-linux/bin/python",
+            "windows": {
+                "command": "${workspaceFolder}/.venv/Scripts/python.exe"
+            },
+            "args": [
+                "-m",
+                "mkdocs",
+                "serve",
+                "-a",
+                "0.0.0.0:8000"
+            ],
+            "problemMatcher": []
+        },
+        {
+            "label": "Mkdoc: Serve Remote 8080",
+            "type": "process",
+            "command": "${workspaceFolder}/.venv-linux/bin/python",
+            "windows": {
+                "command": "${workspaceFolder}/.venv/Scripts/python.exe"
+            },
+            "args": [
+                "-m",
+                "mkdocs",
+                "serve",
+                "-a",
+                "0.0.0.0:8080"
+            ],
+            "problemMatcher": []
+        },
+        {
+            "label": "Mkdoc: Build",
+            "type": "process",
+            "command": "${workspaceFolder}/.venv-linux/bin/python",
+            "windows": {
+                "command": "${workspaceFolder}/.venv/Scripts/python.exe"
+            },
+            "args": [
+                "-m",
+                "mkdocs",
+                "build"
+            ],
+            "problemMatcher": []
+        },
+        {
+            "label": "Mkdoc: Build strict",
+            "type": "process",
+            "command": "${workspaceFolder}/.venv-linux/bin/python",
+            "windows": {
+                "command": "${workspaceFolder}/.venv/Scripts/python.exe"
+            },
+            "args": [
+                "-m",
+                "mkdocs",
+                "build",
+                "--strict"
+            ],
+            "problemMatcher": []
         },
         {
             "label": "Pandoc: tool_pandoc.md to DOCX",
             "type": "shell",
             "command": "pandoc",
             "args": [
-                ".\\docs\\tool_pandoc.md",
+                "./docs/tool_pandoc.md",
                 "--toc",
                 "--number-sections",
-                "--reference-doc=.\\pandoc\\reference\\reference.docx",
-                "--resource-path=.\\docs",
+                "--reference-doc=./pandoc/reference/reference.docx",
+                "--resource-path=./docs",
                 "-o",
-                ".\\pandoc\\output\\tool_pandoc.docx"
+                "./pandoc/output/tool_pandoc.docx"
             ]
         },    
         {
@@ -86,18 +162,18 @@
             "type": "shell",
             "command": "pandoc",
             "args": [
-                ".\\docs\\tool_pandoc.md",
+                "./docs/tool_pandoc.md",
                 "--toc",
-                "--metadata-file=.\\pandoc\\lua\\signature.yaml",
-                "--lua-filter=.\\pandoc\\lua\\signature.lua",
-                "--lua-filter=.\\pandoc\\lua\\information.lua",  
-                "--lua-filter=.\\pandoc\\lua\\test_result.lua",    
-                "--lua-filter=.\\pandoc\\lua\\table-width.lua",                                                 
+                "--metadata-file=./pandoc/lua/signature.yaml",
+                "--lua-filter=./pandoc/lua/signature.lua",
+                "--lua-filter=./pandoc/lua/information.lua",
+                "--lua-filter=./pandoc/lua/test_result.lua",
+                "--lua-filter=./pandoc/lua/table-width.lua",
                 "--number-sections",
-                "--reference-doc=.\\pandoc\\reference\\reference.docx",
-                "--resource-path=.\\docs",
+                "--reference-doc=./pandoc/reference/reference.docx",
+                "--resource-path=./docs",
                 "-o",
-                ".\\pandoc\\output\\tool_pandoc_lua.docx"
+                "./pandoc/output/tool_pandoc_lua.docx"
             ]
         },      
         {
@@ -105,18 +181,18 @@
             "type": "shell",
             "command": "pandoc",
             "args": [
-                ".\\docs\\tool_pandoc.md",
+                "./docs/tool_pandoc.md",
                 "--standalone",
                 "--toc",
-                "--metadata-file=.\\pandoc\\lua\\signature.yaml",
-                "--lua-filter=.\\pandoc\\lua\\signature.lua",
-                "--lua-filter=.\\pandoc\\lua\\information.lua",
-                "--lua-filter=.\\pandoc\\lua\\test_result.lua",
-                "--lua-filter=.\\pandoc\\lua\\table-width.lua",
+                "--metadata-file=./pandoc/lua/signature.yaml",
+                "--lua-filter=./pandoc/lua/signature.lua",
+                "--lua-filter=./pandoc/lua/information.lua",
+                "--lua-filter=./pandoc/lua/test_result.lua",
+                "--lua-filter=./pandoc/lua/table-width.lua",
                 "--number-sections",
-                "--resource-path=.\\docs",
+                "--resource-path=./docs",
                 "-o",
-                ".\\pandoc\\output\\tool_pandoc_lua.html"
+                "./pandoc/output/tool_pandoc_lua.html"
             ]
         },
         {
@@ -124,15 +200,15 @@
             "type": "shell",
             "command": "pandoc",
             "args": [
-                ".\\pandoc\\test_ppt.md",
+                "./pandoc/test_ppt.md",
                 "--standalone",
                 "--toc",
                 "--toc-depth=1",
                 "--slide-level=0",      
-                "--reference-doc=.\\pandoc\\reference\\reference.pptx",
-                "--resource-path=.\\pandoc",
+                "--reference-doc=./pandoc/reference/reference.pptx",
+                "--resource-path=./pandoc",
                 "-o",
-                ".\\pandoc\\output\\test_ppt.pptx"
+                "./pandoc/output/test_ppt.pptx"
             ]
         },                  
         {
@@ -144,9 +220,9 @@
                 "@mermaid-js/mermaid-cli",
                 "mmdc",
                 "-i",
-                ".\\pandoc\\mmd\\test.md",
+                "./pandoc/mmd/test.md",
                 "-o",
-                ".\\pandoc\\imgs\\test.svg",
+                "./pandoc/imgs/test.svg",
                 "-b",
                 "transparent"
             ],
@@ -166,9 +242,9 @@
                 "@mermaid-js/mermaid-cli",
                 "mmdc",
                 "-i",
-                ".\\pandoc\\mmd\\test_handdrawn.md",
+                "./pandoc/mmd/test_handdrawn.md",
                 "-o",
-                ".\\pandoc\\imgs\\test_handdrawn.svg",
+                "./pandoc/imgs/test_handdrawn.svg",
                 "-b",
                 "transparent"
             ],
@@ -188,9 +264,9 @@
                 "@mermaid-js/mermaid-cli",
                 "mmdc",
                 "-i",
-                ".\\pandoc\\mmd\\test_general.md",
+                "./pandoc/mmd/test_general.md",
                 "-o",
-                ".\\pandoc\\imgs\\test_general.svg",
+                "./pandoc/imgs/test_general.svg",
                 "-b",
                 "transparent"
             ],
@@ -211,6 +287,13 @@
                 "-File",
                 "${workspaceFolder}/electron_package.ps1"
             ],
+            "linux": {
+                "command": "sh",
+                "args": [
+                    "-c",
+                    "test -f site/index.html && cp main.js package.json site/ && cd site && npm install && npm run dist -- --linux AppImage --publish never"
+                ]
+            },
             "group": "build",
             "presentation": {
                 "reveal": "always",
